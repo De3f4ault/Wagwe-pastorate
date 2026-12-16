@@ -63,9 +63,6 @@ export default function RootLayout({
               <Link href="/register" className="hover:text-white">
                 Register
               </Link>
-              <Link href="/admin" className="hover:text-white">
-                Admin
-              </Link>
             </div>
           </div>
         </footer>
