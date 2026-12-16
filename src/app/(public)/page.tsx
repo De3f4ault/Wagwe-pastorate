@@ -84,6 +84,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="border border-[var(--brand-border)] bg-white p-6 md:p-8">
+        <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-burgundy)] uppercase">
+          Welcome
+        </p>
+        <h2 className="mt-1 text-2xl font-bold text-[var(--brand-dark)]">
+          A Place of Worship, Fellowship &amp; Care
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+          Whether you are visiting for the first time or have walked with us for
+          years, you are welcome at Wagwe Pastorate. Join us every Sunday for
+          worship, stay informed on pastorate announcements and events, or use
+          our online portal for stewardship and family registration.
+        </p>
+      </section>
+
       <div className="grid gap-10 md:grid-cols-2">
         <section className="space-y-4">
           <div className="border-b border-[var(--brand-border)] pb-2">
