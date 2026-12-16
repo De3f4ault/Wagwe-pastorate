@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { logAudit } from "@/lib/audit";
 import { initiateMpesaSchema } from "@/services/donations/schema";
 
 const MAX_RECENT_PER_PHONE = 3;
@@ -162,6 +163,13 @@ export async function POST(request: Request) {
 
   if (insertError) {
     console.error("Failed to record pending donation:", insertError);
+    await logAudit(supabase, {
+      action: "donation.stk_insert_failed",
+      targetTable: "donations",
+      targetId: stkData.CheckoutRequestID,
+      metadata: { amount, phone, error: insertError.message },
+      actorLabel: "system:mpesa-initiate",
+    });
     return NextResponse.json(
       { error: "Payment initiated but failed to record locally" },
       { status: 500 }

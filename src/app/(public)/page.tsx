@@ -57,74 +57,100 @@ export default async function HomePage() {
   const motto = settings.motto ?? "Rooted in Christ, Serving the Community";
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12 space-y-10">
-      <section className="bg-[var(--brand-dark)] p-8 text-white">
-        <p className="text-xs font-bold tracking-[0.25em] text-neutral-300 uppercase">
+    <main className="mx-auto max-w-4xl px-4 py-10 space-y-12">
+      <section className="border-t-4 border-[var(--brand-gold)] bg-[var(--brand-burgundy)] p-8 md:p-10 text-white">
+        <p className="text-xs font-semibold tracking-[0.25em] text-[#e6d5b8] uppercase">
           {brand}
         </p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight">{motto}</h1>
-        <p className="mt-4 text-sm font-medium text-neutral-300">
-          Service Times: {serviceTime}
+        <h1 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">
+          {motto}
+        </h1>
+        <p className="mt-4 border-l-2 border-[var(--brand-gold)] pl-3 text-sm text-neutral-100">
+          Sunday Worship: {serviceTime}
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-wrap gap-3">
           <Link
             href="/give"
-            className="bg-[var(--brand-red)] px-5 py-3 font-bold text-white"
+            className="bg-white px-5 py-2.5 text-sm font-bold text-[var(--brand-burgundy)] hover:bg-neutral-100"
           >
             Give Online
           </Link>
           <Link
             href="/register"
-            className="border border-neutral-500 px-5 py-3 font-bold text-white"
+            className="border border-[#e6d5b8] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--brand-burgundy-dark)]"
           >
-            Register
+            Member &amp; Welfare Registration
           </Link>
         </div>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-extrabold">Announcements</h2>
-        <div className="space-y-3">
-          {((announcements as AnnouncementRow[] | null) ?? []).map((a) => (
-            <article key={a.id} className="border bg-white p-5">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-lg font-bold">{a.title}</h3>
-                {a.is_pinned && (
-                  <span className="bg-[var(--brand-red)] px-2 py-0.5 text-xs font-bold text-white uppercase">
-                    Pinned
-                  </span>
-                )}
-              </div>
-              <p className="mt-2 whitespace-pre-line text-sm text-neutral-700">
-                {a.body}
+      <div className="grid gap-10 md:grid-cols-2">
+        <section className="space-y-4">
+          <div className="border-b border-[var(--brand-border)] pb-2">
+            <h2 className="text-2xl font-bold text-[var(--brand-dark)]">
+              Announcements
+            </h2>
+          </div>
+          <div className="space-y-4">
+            {((announcements as AnnouncementRow[] | null) ?? []).map((a) => (
+              <article
+                key={a.id}
+                className="border border-[var(--brand-border)] bg-white p-5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-lg font-bold text-[var(--brand-dark)]">
+                    {a.title}
+                  </h3>
+                  {a.is_pinned && (
+                    <span className="bg-[var(--brand-burgundy)] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
+                      Pinned
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-neutral-700">
+                  {a.body}
+                </p>
+              </article>
+            ))}
+            {(!announcements || announcements.length === 0) && (
+              <p className="border border-[var(--brand-border)] bg-white p-5 text-sm text-neutral-500">
+                No announcements at this time.
               </p>
-            </article>
-          ))}
-          {(!announcements || announcements.length === 0) && (
-            <p className="text-sm text-neutral-500">No announcements yet.</p>
-          )}
-        </div>
-      </section>
+            )}
+          </div>
+        </section>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-extrabold">Upcoming Events</h2>
-        <div className="space-y-3">
-          {((events as EventRow[] | null) ?? []).map((ev) => (
-            <article key={ev.id} className="border bg-white p-5">
-              <h3 className="text-lg font-bold">{ev.title}</h3>
-              <p className="mt-1 text-xs font-medium text-neutral-500">
-                {new Date(ev.starts_at).toLocaleString()} · {ev.location}
+        <section className="space-y-4">
+          <div className="border-b border-[var(--brand-border)] pb-2">
+            <h2 className="text-2xl font-bold text-[var(--brand-dark)]">
+              Upcoming Events
+            </h2>
+          </div>
+          <div className="space-y-4">
+            {((events as EventRow[] | null) ?? []).map((ev) => (
+              <article
+                key={ev.id}
+                className="border border-[var(--brand-border)] bg-white p-5"
+              >
+                <h3 className="text-lg font-bold text-[var(--brand-dark)]">
+                  {ev.title}
+                </h3>
+                <p className="mt-1 text-xs font-semibold tracking-wide text-[var(--brand-burgundy)] uppercase">
+                  {new Date(ev.starts_at).toLocaleString()} · {ev.location}
+                </p>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-neutral-700">
+                  {ev.description}
+                </p>
+              </article>
+            ))}
+            {(!events || events.length === 0) && (
+              <p className="border border-[var(--brand-border)] bg-white p-5 text-sm text-neutral-500">
+                No upcoming events scheduled.
               </p>
-              <p className="mt-2 whitespace-pre-line text-sm text-neutral-700">
-                {ev.description}
-              </p>
-            </article>
-          ))}
-          {(!events || events.length === 0) && (
-            <p className="text-sm text-neutral-500">No upcoming events yet.</p>
-          )}
-        </div>
-      </section>
+            )}
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

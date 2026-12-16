@@ -68,6 +68,14 @@ Deno.serve(async (req: Request) => {
 
     if (error) {
       console.error("Failed to mark donation failed:", error);
+    } else {
+      await supabase.rpc("log_audit", {
+        p_action: "donation.mpesa_failed",
+        p_target_table: "donations",
+        p_target_id: checkoutRequestId,
+        p_metadata: { result_code: stk.ResultCode, result_desc: stk.ResultDesc ?? null },
+        p_actor_label: "system:mpesa-callback",
+      });
     }
     return OK_RESPONSE();
   }
@@ -107,6 +115,14 @@ Deno.serve(async (req: Request) => {
       "Callback ignored: no pending donation found for CheckoutRequestID:",
       checkoutRequestId
     );
+  } else {
+    await supabase.rpc("log_audit", {
+      p_action: "donation.mpesa_confirmed",
+      p_target_table: "donations",
+      p_target_id: String((data[0] as { id: string }).id),
+      p_metadata: { checkout_request_id: checkoutRequestId, receipt_number: receiptNumber },
+      p_actor_label: "system:mpesa-callback",
+    });
   }
 
   return OK_RESPONSE();

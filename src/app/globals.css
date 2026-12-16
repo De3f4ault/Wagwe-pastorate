@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --brand-red: #ab0d1a;
-  --brand-red-dark: #7c0814;
-  --brand-dark: #171717;
-  --brand-bg: #f4f3f1;
+  --brand-burgundy: #6b0f1a;
+  --brand-burgundy-dark: #4a0911;
+  --brand-gold: #b08d57;
+  --brand-dark: #1c1917;
+  --brand-bg: #f8f6f2;
+  --brand-border: #e2ddd5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", Times, serif;
 }

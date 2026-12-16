@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { logAudit } from "@/lib/audit";
 
 interface SettingRow {
   key: string;
@@ -71,6 +72,10 @@ export function AdminContentSection({
         .update({ value: motto } as never)
         .eq("key", "motto"),
     ]);
+    await logAudit(supabase, {
+      action: "site_settings.updated",
+      targetTable: "site_settings",
+    });
     setSavingSettings(false);
     router.refresh();
   }
@@ -95,6 +100,11 @@ export function AdminContentSection({
       .from("announcements" as never)
       .delete()
       .eq("id", id);
+    await logAudit(supabase, {
+      action: "announcement.deleted",
+      targetTable: "announcements",
+      targetId: id,
+    });
     router.refresh();
   }
 
@@ -124,6 +134,11 @@ export function AdminContentSection({
       .from("events" as never)
       .delete()
       .eq("id", id);
+    await logAudit(supabase, {
+      action: "event.deleted",
+      targetTable: "events",
+      targetId: id,
+    });
     router.refresh();
   }
 

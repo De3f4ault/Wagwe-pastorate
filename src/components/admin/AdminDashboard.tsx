@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { logAudit } from "@/lib/audit";
 
 interface MemberApp {
   id: string;
@@ -54,6 +55,11 @@ export function AdminDashboard({
       .from("member_applications" as never)
       .update({ status } as never)
       .eq("id", id);
+    await logAudit(supabase, {
+      action: `member_application.${status}`,
+      targetTable: "member_applications",
+      targetId: id,
+    });
     setBusyId(null);
     router.refresh();
   }
@@ -66,6 +72,11 @@ export function AdminDashboard({
       .from("donations" as never)
       .update({ status: "confirmed" } as never)
       .eq("id", id);
+    await logAudit(supabase, {
+      action: "donation.manual_confirmed",
+      targetTable: "donations",
+      targetId: id,
+    });
     setBusyId(null);
     router.refresh();
   }
